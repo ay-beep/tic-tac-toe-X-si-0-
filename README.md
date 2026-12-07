@@ -1,76 +1,34 @@
-## Lab01
+# Tic-Tac-Toe (X și 0)
 
-<<<<<<< HEAD
-### Descrierea proiectului
+## Descrierea proiectului
+Joc clasic **Tic-Tac-Toe** pentru 2 jucători, jucat în consolă. Jucătorii introduc pe rând coordonatele unde vor să plaseze simbolul lor pe o tablă 3x3. Structurile și clasele de date (`Point`, `Player`, `Board`) sunt grupate în biblioteca statică `libgame.a`, iar logica jocului și interacțiunea sunt organizate în module separate (`GameEngine`, `Renderer`, `Listener`, `AbstractPainter`, `Painter`).
 
-Joc clasic Tic-Tac-Toe pentru 2 jucători, jucat în consolă. Jucătorii introduc pe rând coordonatele unde vor să plaseze simbolul lor pe o tablă 3x3.
+## Regulile jocului
+- Tabla are 3x3 celule, inițial goale.
+- Jucătorul 1 folosește simbolul `X`, iar jucătorul 2 folosește simbolul `O`.
+- Jucătorii introduc pe rând poziția (rând, coloană, valori între `0` și `2`) unde vor să plaseze simbolul.
+- Câștigă cine formează primul un rând, o coloană sau o diagonală completă.
+- Dacă tabla se umple fără câștigător, jocul se termină la egalitate (remiză).
 
-=======
-## Lab01
+## Structuri de date și componente
+- `Point` — reprezintă o coordonată (rând, coloană) pe tablă.
+- `Player` — reprezintă un jucător: nume și simbol asociat (`X` sau `O`).
+- `Board` — reprezintă tabla de joc 3x3 și starea celulelor.
+- `GameState` — enum ce reprezintă starea curentă a jocului (`IN_PROGRESS`, `WIN`, `DRAW`).
+- `GameEngine` — motorul jocului, coordonează tabla, jucătorii și logica de joc.
+- `Renderer` — responsabil cu afișarea tablei în consolă.
+- `Listener` — responsabil cu citirea input-ului de la jucător.
+- `AbstractPainter` / `Painter` — interfață și implementare pentru operații de desenare.
 
-### Descrierea proiectului
+## Dependențe
+- **Limbaj:** C++17 (`-std=c++17`)
+- **Compilator:** `g++` (ex. MinGW / MSYS2 UCRT64)
+- **Unelte de construire:** `make` și `ar`
+- **Mediu de dezvoltare:** Visual Studio Code
+- **Biblioteci terțe:** Nu se folosesc biblioteci externe terțe; proiectul folosește doar biblioteca standard C++ (STL).
 
-Joc clasic Tic-Tac-Toe pentru 2 jucători, jucat în consolă. Jucătorii introduc pe rând coordonatele unde vor să plaseze simbolul lor pe o tablă 3x3.
+## Construirea și rularea proiectului
+Pentru a construi aplicația, se folosește comanda:
 
->>>>>>> a42d09edcf453b19a8510002b78ba564efc74550
-### Regulile jocului
-
-* Tabla are 3x3 celule, inițial goale.
-* Jucătorul 1 folosește simbolul 'X', jucătorul 2 folosește 'O'.
-* Jucătorii introduc pe rând poziția (rând, coloană) unde vor să plaseze simbolul.
-* Câștigă cine formează primul un rând, o coloană sau o diagonală completă.
-* Dacă tabla se umple fără câștigător, jocul se termină la egalitate.
-
-### Structuri de date
-
-* `Point` — reprezintă o coordonată (rând, coloană) pe tablă.
-* `Player` — reprezintă un jucător: nume și simbol asociat (X sau O).
-* `Board` — reprezintă tabla de joc 3x3 și starea celulelor.
-* `GameState` — enum ce reprezintă starea curentă a jocului (IN_PROGRESS, WIN, DRAW).
-* `GameEngine` — motorul jocului, coordonează tabla, jucătorii și logica de joc.
-* `Renderer` — responsabil cu afișarea tablei în consolă.
-* `Listener` — responsabil cu citirea input-ului de la jucător.
-
----
-
-## Lab02
-
-### Construirea proiectului
-
-Pentru a construi proiectul, se folosește comanda:
-
-`make`
-
-Pentru a șterge fișierele create la compilare, se folosește comanda:
-
-`make clean`
-<<<<<<< HEAD
-
-După construirea proiectului se obține fișierul executabil `TicTacToe.exe`.
-
----
-
-## Lab03
-
-Am implementat cerințele pentru Laboratorul 3:
-
-* Am adăugat constructorii și operatorii pentru clasa `Point` (`=`, `==`, `>>`, `<<`)
-* Am adăugat constructorii și operatorii pentru clasa `Board` (`=`, `==`, `>>`, `<<`)
-* Am creat clasa abstractă `AbstractPainter` și clasa `Painter` care o moștenește
-* Am adaptat `listener.cpp` pentru noile câmpuri `x` și `y` din `Point`
-=======
-
-După construirea proiectului se obține fișierul executabil `TicTacToe.exe`.
-
----
-
-## Lab03
-
-Am implementat cerințele pentru Laboratorul 3:
-
-* Am adăugat constructorii și operatorii pentru clasa `Point` (`=`, `==`, `>>`, `<<`)
-* Am adăugat constructorii și operatorii pentru clasa `Board` (`=`, `==`, `>>`, `<<`)
-* Am creat clasa abstractă `AbstractPainter` și clasa `Painter` care o moștenește
-* Am adaptat `listener.cpp` pentru noile câmpuri `x` și `y` din `Point`
-
->>>>>>> a42d09edcf453b19a8510002b78ba564efc74550
+```bash
+make
